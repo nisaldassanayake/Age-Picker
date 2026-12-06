@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Age Picker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <div class="controls">
+    <button id="sound-toggle" class="pill" type="button" aria-label="Toggle click sound">
+      <svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span id="sound-label">Sound on</span>
+    </button>
+
+    <button id="theme-toggle" class="pill" type="button" aria-label="Toggle background">
+      <span class="theme-dot"></span>
+      <span id="theme-label">Dark background</span>
+    </button>
+  </div>
+
+  <main>
+    <section class="picker" aria-label="Age selector">
+      <h1 class="prompt">How old are you?</h1>
+
+      <div class="readout">
+        <div class="digits" aria-live="polite" aria-atomic="true">
+          <div class="digit" id="tens"><span class="glyph">3</span></div>
+          <div class="digit" id="ones"><span class="glyph">0</span></div>
+        </div>
+        <span class="unit">years old</span>
+      </div>
+
+      <div id="wheel" class="wheel" role="slider" tabindex="0"
+           aria-label="Age" aria-valuemin="13" aria-valuemax="99" aria-valuenow="30">
+        <div class="recess"></div>
+        <div id="ticks" class="ticks"></div>
+        <div class="needle" aria-hidden="true">
+          <div class="needle-dot"></div>
+          <div class="needle-stem"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="hint">Drag, flick, scroll, or use the arrow keys</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
